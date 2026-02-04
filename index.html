@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offre Spéciale - La Solution Ultime</title>
+    <meta name="description"
+        content="Découvrez la méthode unique pour résoudre votre problème et atteindre vos objectifs.">
+
+    <!-- Importation de la police Inter (Google Fonts) pour un rendu moderne et lisible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES CSS & RESET --- */
+        :root {
+            --primary: #2563EB;
+            /* Bleu confiant */
+            --primary-dark: #1E40AF;
+            --accent: #F59E0B;
+            /* Orange/Or pour l'action */
+            --accent-hover: #D97706;
+            --dark: #111827;
+            /* Texte principal */
+            --gray: #4B5563;
+            /* Texte secondaire */
+            --light: #F3F4F6;
+            /* Arrière-plans clairs */
+            --white: #FFFFFF;
+            --danger: #EF4444;
+            /* Pour la section problème */
+            --radius: 8px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-highlight {
+            color: var(--primary);
+        }
+
+        .text-danger {
+            color: var(--danger);
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- COMPOSANTS --- */
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            box-shadow: 0 4px 6px rgba(245, 158, 11, 0.2);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 10px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Cartes */
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #E5E7EB;
+        }
+
+        /* Liste à puces */
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            font-weight: 500;
+        }
+
+        .check-list li svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+            /* Vert pour check */
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        /* --- 1. HERO / ACCROCHE --- */
+        #hero {
+            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: -webkit-linear-gradient(45deg, var(--primary), var(--primary-dark));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #hero .subheadline {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* --- 2. LE PROBLÈME --- */
+        #probleme {
+            background-color: #FEF2F2;
+            /* Fond très léger rouge */
+        }
+
+        .pain-point {
+            text-align: center;
+        }
+
+        .pain-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--danger);
+        }
+
+        /* --- 3. LA SOLUTION --- */
+        #solution img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* --- 4. CE QUE LE CLIENT OBTIENT --- */
+        #benefices {
+            background-color: var(--light);
+        }
+
+        .bonus-card {
+            border: 2px dashed var(--accent);
+            background-color: #FFFBEB;
+        }
+
+        .bonus-badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. PREUVES SOCIALES --- */
+        .testimonial-card {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        /* --- 6. PRIX & OFFRE --- */
+        #pricing {
+            background: linear-gradient(180deg, var(--white) 0%, #EFF6FF 100%);
+        }
+
+        .pricing-card {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+        }
+
+        .pricing-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            opacity: 0.8;
+            font-size: 1.2rem;
+        }
+
+        .new-price {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        /* --- 7. GARANTIE --- */
+        #garantie {
+            text-align: center;
+        }
+
+        .guarantee-badge {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: #9CA3AF;
+            padding: 60px 0 30px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            #hero {
+                padding: 60px 0;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1️⃣ ACCROCHE TRÈS FORTE -->
+    <header id="hero">
+        <div class="container">
+            <h1 class="fade-in">Enfin, Réalisez [Votre Objectif Principal] Sans [Douleur Principale]</h1>
+            <p class="subheadline">
+                La méthode éprouvée en 3 étapes pour <strong>transformer votre situation</strong> et obtenir des
+                résultats concrets en moins de 30 jours, même si vous avez tout essayé avant.
+            </p>
+            <a href="#offre" class="btn btn-accent">Oui, je veux commander maintenant !</a>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray);">🔒 Paiement sécurisé | Accès immédiat
+            </p>
+        </div>
+    </header>
+
+    <!-- 2️⃣ LE PROBLÈME -->
+    <section id="probleme">
+        <div class="container">
+            <h2>Vous en avez marre de <span class="text-danger">stagner</span> ?</h2>
+            <div class="grid-3">
+                <div class="card pain-point">
+                    <div class="pain-icon">😩</div>
+                    <h3>Votre Situation Actuelle</h3>
+                    <p>Vous passez des heures à chercher des solutions, vous suivez des conseils contradictoires et vous
+                        avez l'impression de tourner en rond.</p>
+                </div>
+                <div class="card pain-point">
+                    <div class="pain-icon">😡</div>
+                    <h3>Vos Frustrations</h3>
+                    <p>Vous voyez d'autres personnes réussir facilement là où vous bloquez. C'est injuste, épuisant et
+                        cela mine votre confiance en vous.</p>
+                </div>
+                <div class="card pain-point">
+                    <div class="pain-icon">💸</div>
+                    <h3>Les Conséquences</h3>
+                    <p>Chaque jour qui passe est un jour de perdu. Vous continuez à perdre de l'argent, du temps et des
+                        opportunités précieuses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ LA SOLUTION -->
+    <section id="solution">
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <span
+                        style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">La
+                        Réponse</span>
+                    <h2>Découvrez le "Système Universel"</h2>
+                    <p>Nous avons créé <strong>[Nom du Produit]</strong> spécifiquement pour éliminer ces blocages. Ce
+                        n'est pas juste une théorie de plus, c'est un plan d'action concret.</p>
+                    <p><strong>Ce que ça change pour vous :</strong></p>
+                    <ul class="check-list">
+                        <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                            </svg>Plus de confusion : un chemin clair et tracé.</li>
+                        <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                            </svg>Résultats rapides : voyez le progrès dès la première semaine.</li>
+                        <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                            </svg>Simplicité : pas de jargon complexe, que de l'action.</li>
+                    </ul>
+                    <br>
+                    <a href="#offre" class="btn">Je veux accéder à la solution</a>
+                </div>
+                <div>
+                    <!-- Image placeholder générique de haute qualité -->
+                    <img src="https://picsum.photos/seed/solution/600/400" alt="Présentation de la solution"
+                        loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ CE QUE LE CLIENT OBTIENT -->
+    <section id="benefices">
+        <div class="container">
+            <h2>Voici exactement ce que vous recevez</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📘</div>
+                    <h3>Le Module Principal</h3>
+                    <p>Le cœur du système. Une formation complète ou l'outil principal qui résout votre problème racine.
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">⚡</div>
+                    <h3>Guides Rapides</h3>
+                    <p>Des checklists et résumés PDF pour mettre en œuvre ce que vous apprenez en moins de temps.</p>
+                </div>
+                <div class="card bonus-card">
+                    <span class="bonus-badge">OFFRE SPÉCIALE</span>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🎁</div>
+                    <h3>Bonus Exclusif</h3>
+                    <p>Un module avancé ou un accès à une communauté privé (valeur : 97€) inclus gratuitement
+                        aujourd'hui.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ PREUVES SOCIALES -->
+    <section id="preuves">
+        <div class="container">
+            <h2>Ils ont transformé leur vie</h2>
+            <div class="grid-3">
+                <div class="card testimonial-card">
+                    <img src="https://picsum.photos/seed/user1/150/150" alt="Sophie M." class="avatar">
+                    <div class="stars">★★★★★</div>
+                    <p>"J'étais sceptique au début, mais les résultats sont là. J'ai enfin débloqué ma situation en 2
+                        semaines."</p>
+                    <strong>- Sophie M.</strong>
+                </div>
+                <div class="card testimonial-card">
+                    <img src="https://picsum.photos/seed/user2/150/150" alt="Thomas D." class="avatar">
+                    <div class="stars">★★★★★</div>
+                    <p>"Le module bonus à lui seul vaut le prix. C'est clair, net et efficace. Je recommande à 100%."
+                    </p>
+                    <strong>- Thomas D.</strong>
+                </div>
+                <div class="card testimonial-card">
+                    <img src="https://picsum.photos/seed/user3/150/150" alt="Karim B." class="avatar">
+                    <div class="stars">★★★★★</div>
+                    <p>"Un investissement minime par rapport à ce que j'ai gagné en temps et en sérénité. Merci !"</p>
+                    <strong>- Karim B.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ PRIX & OFFRE -->
+    <section id="offre">
+        <div class="container">
+            <div class="card pricing-card">
+                <div class="pricing-header">
+                    <h3>Offre Spéciale Limitée</h3>
+                </div>
+                <div style="padding: 40px 20px;">
+                    <p class="old-price">Valeur réelle : 297€</p>
+                    <div class="new-price">97€</div>
+                    <p>Paiement unique. Accès à vie.</p>
+
+                    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+                    <div class="pricing-features">
+                        <ul class="check-list">
+                            <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg> Le Module Principal Complet</li>
+                            <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg> Les Guides de Mise en Œuvre Rapide</li>
+                            <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg> Le Bonus Exclusif (Offert)</li>
+                            <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                </svg> Mises à jour futures gratuites</li>
+                        </ul>
+                    </div>
+
+                    <a href="#" class="btn btn-accent btn-full">Ajouter au panier</a>
+                    <p style="margin-top: 10px; font-size: 0.8rem; color: var(--gray);">⚠️ L'offre expire bientôt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ GARANTIE / RASSURANCE -->
+    <section id="garantie">
+        <div class="container">
+            <div class="grid-2">
+                <div style="display: flex; justify-content: center; align-items: center;">
+                    <!-- SVG Badge Garantie -->
+                    <svg class="guarantee-badge" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="#F59E0B" stroke-width="5" />
+                        <path d="M50 25V50L65 65" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" />
+                        <text x="50" y="90" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="bold">30
+                            JOURS</text>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Zéro Risque Pour Vous</h2>
+                    <p>Nous sommes tellement sûrs de l'efficacité de notre méthode que nous offrons une <strong>garantie
+                            "Satisfait ou Remboursé" de 30 jours</strong>.</p>
+                    <p>Si pour une raison quelconque vous n'êtes pas satisfait, envoyez-nous un simple email et nous
+                        vous remboursons intégralement. Aucune question posée.</p>
+                    <p><strong>Contactez-nous :</strong> support@votre-site.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ FOOTER -->
+    <footer>
+        <div class="container">
+            <div style="margin-bottom: 20px;">
+                <a href="#">Mentions Légales</a> |
+                <a href="#">CGV</a> |
+                <a href="#">Politique de Confidentialité</a> |
+                <a href="#">Contact</a>
+            </div>
+            <div style="font-size: 1.5rem; margin-bottom: 20px;">
+                <!-- Icônes réseaux sociaux (texte pour l'exemple, à remplacer par des SVG ou font-icons) -->
+                <span style="margin: 0 10px; cursor: pointer;">📷</span>
+                <span style="margin: 0 10px; cursor: pointer;">🐦</span>
+                <span style="margin: 0 10px; cursor: pointer;">💼</span>
+            </div>
+            <p>&copy; 2023 Votre Entreprise. Tous droits réservés.</p>
+            <p
+                style="font-size: 0.75rem; color: #6B7280; margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Ce site ne fait pas partie du site web Facebook ou de Facebook Inc. De plus, ce site n'est pas endossé
+                par Facebook en aucune façon. FACEBOOK est une marque déposée de FACEBOOK, Inc.
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
